@@ -17,7 +17,9 @@ class PackageDirectionTest {
                 String folder = root.relativize(path).getName(0).toString();
                 if (folder.equals("client")) continue;
                 String source = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
-                assertFalse(source.contains("net.minecraft.client.") || source.contains("justananvil.client."),
+                // A sided-proxy annotation names the client implementation without loading its class.
+                String references = source.replace("clientSide=\"com.mahghuuuls.justananvil.client.ClientWindows\"", "");
+                assertFalse(references.contains("net.minecraft.client.") || references.contains("justananvil.client."),
                         path.toString());
                 if (folder.equals("repair") || folder.equals("config") || folder.equals("naming")) {
                     for (String downstream : new String[]{"interaction.", "network.", "JustAnAnvilMod"}) {

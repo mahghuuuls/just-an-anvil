@@ -2,6 +2,8 @@ package com.mahghuuuls.justananvil;
 
 import com.mahghuuuls.justananvil.config.AnvilPolicy;
 import java.io.File;
+import com.mahghuuuls.justananvil.interaction.RepairWindows;
+import com.mahghuuuls.justananvil.network.RepairPress;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -14,10 +16,16 @@ import org.apache.logging.log4j.Logger;
 public final class JustAnAnvilMod {
     private File configFile;
     private Logger logger;
-    private AnvilPolicy serverPolicy;
+    @Mod.Instance(Tags.MOD_ID)
+    public static JustAnAnvilMod instance;
+    @net.minecraftforge.fml.common.SidedProxy(clientSide="com.mahghuuuls.justananvil.client.ClientWindows",
+            serverSide="com.mahghuuuls.justananvil.interaction.RepairWindows")
+    public static RepairWindows windows;
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        net.minecraftforge.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, windows);
+        RepairPress.register();
         configFile = event.getSuggestedConfigurationFile();
         logger = event.getModLog();
     }
@@ -28,16 +36,16 @@ public final class JustAnAnvilMod {
         String mode = config.get("general", "anvilMode", "Decorative",
                 "Select Decorative or Repair All. Restart the server after changing this setting.").getString();
         String[] exclusions = config.get("general", "repairBlacklist", new String[0],
-                "Exact item registry IDs excluded from Repair All, one per line.").getStringList();
-        serverPolicy = AnvilPolicy.parse(mode, exclusions, ForgeRegistries.ITEMS::containsKey, logger::warn);
+                "Exact item registry IDs excluded from both repair actions, one per line.").getStringList();
+        RepairWindows.policy = AnvilPolicy.parse(mode, exclusions, ForgeRegistries.ITEMS::containsKey, logger::warn);
         if (config.hasChanged()) {
             config.save();
         }
-        logger.info("Anvil mode: {}; repair blacklist: {}", serverPolicy.mode(), serverPolicy.blacklist());
+        logger.info("Anvil mode: {}; repair blacklist: {}", RepairWindows.policy.mode(), RepairWindows.policy.blacklist());
     }
 
     @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
-        serverPolicy = null;
+        RepairWindows.policy = null;
     }
 }

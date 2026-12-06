@@ -1,0 +1,8 @@
+justananvil.title=Repair Items
+justananvil.one=Repair One
+justananvil.all=Repair All
+justananvil.one.tip=Repair the slotted item for free.
+justananvil.all.tip=Repair slotted, carried and worn gear for free.
+justananvil.one.empty=Place damaged gear in the slot.
+justananvil.one.disabled=This item cannot be repaired here.
+justananvil.all.disabled=No eligible gear needs repair.

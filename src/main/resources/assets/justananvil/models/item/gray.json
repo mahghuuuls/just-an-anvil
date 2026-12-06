@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/anvil",
+  "textures": {
+    "particle": "justananvil:blocks/gray_base",
+    "body": "justananvil:blocks/gray_base",
+    "top": "justananvil:blocks/gray_top"
+  }
+}
+

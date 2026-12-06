@@ -31,6 +31,9 @@ public final class AnvilInteraction {
             return;
         }
         // Both anvil modes replace vanilla activation. SUCCESS also consumes the client's use gesture.
+        if (!world.isRemote && RepairWindows.enabled()) {
+            player.openGui(com.mahghuuuls.justananvil.JustAnAnvilMod.instance, 0, world, pos.getX(), pos.getY(), pos.getZ());
+        }
         event.setCancellationResult(EnumActionResult.SUCCESS);
         event.setCanceled(true);
     }
