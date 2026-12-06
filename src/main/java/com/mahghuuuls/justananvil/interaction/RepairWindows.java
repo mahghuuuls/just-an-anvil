@@ -8,6 +8,7 @@ import net.minecraftforge.fml.common.network.IGuiHandler;
 
 public class RepairWindows implements IGuiHandler {
     public static AnvilPolicy policy;
+    public void tagReply(long token, TagEditors.State action, int slot) {}
 
     public static boolean enabled() {
         return policy != null && policy.mode() == AnvilPolicy.Mode.REPAIR_ALL;

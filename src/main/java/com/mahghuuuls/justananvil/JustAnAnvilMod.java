@@ -26,6 +26,7 @@ public final class JustAnAnvilMod {
     public void preInit(FMLPreInitializationEvent event) {
         net.minecraftforge.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, windows);
         RepairPress.register();
+        com.mahghuuuls.justananvil.network.TagMessages.register();
         configFile = event.getSuggestedConfigurationFile();
         logger = event.getModLog();
     }
@@ -47,5 +48,6 @@ public final class JustAnAnvilMod {
     @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
         RepairWindows.policy = null;
+        com.mahghuuuls.justananvil.interaction.TagEditors.clear();
     }
 }

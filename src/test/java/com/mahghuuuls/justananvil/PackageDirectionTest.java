@@ -21,6 +21,9 @@ class PackageDirectionTest {
                 String references = source.replace("clientSide=\"com.mahghuuuls.justananvil.client.ClientWindows\"", "");
                 assertFalse(references.contains("net.minecraft.client.") || references.contains("justananvil.client."),
                         path.toString());
+                if (folder.equals("interaction")) {
+                    assertFalse(source.contains("justananvil.network."), path.toString());
+                }
                 if (folder.equals("repair") || folder.equals("config") || folder.equals("naming")) {
                     for (String downstream : new String[]{"interaction.", "network.", "JustAnAnvilMod"}) {
                         assertFalse(source.contains("justananvil." + downstream), path.toString());
