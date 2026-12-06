@@ -16,9 +16,16 @@ public final class NameTagEdit {
         return tag.hasDisplayName() ? tag.getDisplayName() : "";
     }
 
+    static boolean isWrittenTag(ItemStack stack) {
+        return stack.getItem() == Items.NAME_TAG && hasText(currentName(stack));
+    }
+
+    private static boolean hasText(String name) {
+        return name != null && name.codePoints().anyMatch(c -> !Character.isWhitespace(c) && !Character.isSpaceChar(c));
+    }
+
     public static Result save(InventoryPlayer inventory, ItemStack held, String name) {
-        if (held.isEmpty() || held.getItem() != Items.NAME_TAG || name == null
-                || name.codePoints().allMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c))) {
+        if (held.isEmpty() || held.getItem() != Items.NAME_TAG || !hasText(name)) {
             return Result.INVALID;
         }
         if (name.equals(currentName(held))) return Result.SAVED;
