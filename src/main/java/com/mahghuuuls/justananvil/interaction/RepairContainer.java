@@ -96,12 +96,15 @@ public final class RepairContainer extends Container {
         boolean changed = false;
         for (int i = 0; i < refs.length; i++) {
             ItemStack stack = i == 0 ? staged() : owner.inventory.getStackInSlot(i-1);
-            if (refs[i] != stack || !ItemStack.areItemStacksEqual(snapshots[i], stack)) {
+            boolean eligible = RepairAll.eligible(stack, RepairWindows.policy.blacklist());
+            // An excluded item may tick every frame without changing what this action can repair.
+            ItemStack target = eligible ? stack : ItemStack.EMPTY;
+            if (refs[i] != stack || !ItemStack.areItemStacksEqual(snapshots[i], target)) {
                 refs[i] = stack;
-                snapshots[i] = stack.copy();
+                snapshots[i] = target.copy();
                 changed = true;
             }
-            if (RepairAll.eligible(stack, RepairWindows.policy.blacklist())) nextFlags |= i == 0 ? 3 : 2;
+            if (eligible) nextFlags |= i == 0 ? 3 : 2;
         }
         if (changed || flags != nextFlags) revision++;
         flags = nextFlags;
