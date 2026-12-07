@@ -18,6 +18,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.RayTraceResult;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
@@ -43,11 +44,18 @@ public final class TagEditorScreen extends GuiScreen {
     public static void use(RightClickItem event) {
         Minecraft game = Minecraft.getMinecraft();
         if (!event.getWorld().isRemote || event.getEntityPlayer() != game.player || game.currentScreen != null
-                || event.getItemStack().getItem() != Items.NAME_TAG || game.objectMouseOver == null
+                || !game.player.isSneaking() || event.getItemStack().getItem() != Items.NAME_TAG || game.objectMouseOver == null
                 || game.objectMouseOver.typeOfHit != RayTraceResult.Type.MISS) return;
         TagMessages.open(event.getHand());
         event.setCancellationResult(EnumActionResult.SUCCESS);
         event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void nameTagTooltip(ItemTooltipEvent event) {
+        if (event.getItemStack().getItem() == Items.NAME_TAG) {
+            event.getToolTip().add(I18n.format("justananvil.tag.gesture"));
+        }
     }
 
     static void reply(long token, TagEditors.State action, int slot) {

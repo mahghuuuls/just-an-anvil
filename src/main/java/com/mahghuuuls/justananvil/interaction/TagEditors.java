@@ -55,7 +55,7 @@ public final class TagEditors {
     public static void offer(RightClickItem event) {
         if (!(event.getEntityPlayer() instanceof EntityPlayerMP) || event.getItemStack().getItem() != Items.NAME_TAG) return;
         EntityPlayerMP player = (EntityPlayerMP) event.getEntityPlayer();
-        if (player.connection == null || player instanceof FakePlayer
+        if (!player.isSneaking() || player.connection == null || player instanceof FakePlayer
                 || player.isSpectator() || player.openContainer != player.inventoryContainer) return;
         TagEditors prior = sessions.get(player);
         if (prior == null || !prior.open) sessions.put(player, new TagEditors(player, event.getHand()));
