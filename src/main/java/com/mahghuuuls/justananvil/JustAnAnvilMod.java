@@ -44,7 +44,7 @@ public final class JustAnAnvilMod {
     @Mod.EventHandler
     public void serverStarting(FMLServerAboutToStartEvent event) {
         Configuration config = new Configuration(configFile);
-        String mode = config.get("general", "anvilMode", "Decorative",
+        String mode = config.get("general", "anvilMode", "Repair All",
                 "Select Decorative or Repair All. Restart the server after changing this setting.").getString();
         String[] exclusions = config.get("general", "repairBlacklist", new String[0],
                 "Exact item registry IDs excluded from both repair actions, one per line.").getStringList();

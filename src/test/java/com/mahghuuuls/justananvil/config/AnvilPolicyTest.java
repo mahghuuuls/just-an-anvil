@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AnvilPolicyTest {
     @Test
-    void decorativeDefaultHasNoExclusions() {
+    void explicitDecorativeModeHasNoExclusions() {
         AnvilPolicy policy = AnvilPolicy.parse("Decorative", new String[0], key -> false, msg -> fail(msg));
         assertEquals(AnvilPolicy.Mode.DECORATIVE, policy.mode());
         assertTrue(policy.blacklist().isEmpty());
